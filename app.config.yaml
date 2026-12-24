@@ -1,0 +1,110 @@
+application:
+  actions: actions
+  web: web-src
+  runtimeManifest:
+    packages:
+      App-Builder:
+        license: amerhe-2.0
+        actions:
+          demo-generic:
+            function: actions/demo-generic/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+            annotations:
+              require-adobe-auth: false
+              final: true
+          demo-events:
+            function: actions/demo-events/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              apiKey: $SERVICE_API_KEY
+            annotations:
+              require-adobe-auth: true
+              final: true
+          sample-products:
+            function: actions/sample-products/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              AIO_DB_REGION: amer
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+          ingest-products:
+            function: actions/sample-products/ingest-products.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              AIO_DB_REGION: amer
+              APP_TOKEN_SECRET: $APP_TOKEN_SECRET
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+          graphql:
+            function: actions/graphql/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              AIO_DB_REGION: amer
+              APP_TOKEN_SECRET: $APP_TOKEN_SECRET
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+                    
+          user-signup:
+            function: actions/signup/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              AIO_DB_REGION: amer
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+          user-login:
+            function: actions/login/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              AIO_DB_REGION: amer
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+          get-products:
+            function: actions/get-products/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              AIO_DB_REGION: amer
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+          get-product-details:
+            function: actions/get-product-details/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              AIO_DB_REGION: amer
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+        database:
+          auto-provision: false
+          region: amer
